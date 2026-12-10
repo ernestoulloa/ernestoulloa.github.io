@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ernesto-log-theme');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute('content', savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light dark');
+        }
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        var savedLang = localStorage.getItem('ernesto-log-lang');
+        if (savedLang === 'en' || savedLang === 'es' || savedLang === 'de') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <title>Ernesto.Log — Ernesto Ulloa Gómez | Engineering Manager &amp; Bitácora</title>
+  <meta
+    name="description"
+    content="Portfolio, CV, and field notes of Ernesto Ulloa Gómez—Engineering Manager in Munich with 14+ years in cloud architecture, product delivery, and guarded agentic AI (IT SubProduct Owner at BMW Group - Financial Services)."
+  >
+  <meta property="og:title" content="Ernesto.Log — Ernesto Ulloa Gómez">
+  <meta
+    property="og:description"
+    content="Engineering Manager & IT SubProduct Owner at BMW Group - Financial Services in Munich. Field notes on AWS migrations, guarded AI workflows, and building strong teams."
+  >
+  <meta property="og:type" content="profile">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet"
+  >
+</head>
+<body class="antialiased">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
