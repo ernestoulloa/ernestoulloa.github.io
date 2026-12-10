@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Ernesto.Log">
-  <rect width="32" height="32" rx="6" fill="#0E141B"/>
-  <rect x="4" y="4" width="6" height="6" rx="1.5" fill="#B8321B"/>
-  <path d="M13 10h12v3H16v4h7v3h-7v5h9v3H13V10z" fill="#F1F4F7"/>
+  <rect width="32" height="32" rx="6" fill="#0D141C"/>
+  <rect x="4" y="4" width="6" height="6" rx="1.5" fill="#C93B1E"/>
+  <circle cx="7" cy="14" r="3" fill="#0D6E64"/>
+  <path d="M13 8h13v3H16v4h7.5v3H16v5h10v3H13V8z" fill="#FAF6EE"/>
 </svg>

@@ -13,14 +13,17 @@ export function Footer() {
     <footer className="mt-auto no-print border-t border-[var(--rule-hairline)] bg-[var(--surface-subtle)] text-[var(--ink-primary)]">
       <div className="max-w-[1180px] mx-auto px-4 md:px-8 py-6 flex items-center justify-between gap-4 flex-wrap">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-body-md text-[var(--ink-muted)]">
-          <span>
-            {PROFILE.name} —{' '}
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="text-[var(--ink-primary)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
-            >
-              {PROFILE.email}
-            </a>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-teal)]" aria-hidden="true" />
+            <span>
+              {PROFILE.name} —{' '}
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="text-[var(--accent-ink)] underline underline-offset-4 hover:text-[var(--accent-signal)]"
+              >
+                {PROFILE.email}
+              </a>
+            </span>
           </span>
           <a
             href={PROFILE.linkedinUrl}
@@ -43,14 +46,14 @@ export function Footer() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-8 inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--rule-hairline)] bg-[var(--surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)] font-label text-label-sm transition-colors duration-state-change cursor-pointer"
+            className="min-h-8 inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--rule-hairline)] bg-[var(--surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] font-label text-label-sm transition-colors duration-state-change cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[16px] text-[var(--accent-teal)]" aria-hidden="true">
               print
             </span>
             <span>{t.actions.exportPdf}</span>
           </button>
-          <span className="font-mono text-mono-sm text-[var(--ink-subtle)]">
+          <span className="font-mono text-mono-sm text-[var(--accent-signal)]">
             {t.footer.tagline}
           </span>
         </div>

@@ -3,33 +3,34 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-primary: #B8321B;
+  --color-primary: #C93B1E;
   --color-on-primary: #FFFFFF;
-  --color-primary-container: #9E2914;
+  --color-primary-container: #A82E15;
   --color-on-primary-container: #FFFFFF;
-  --color-secondary: #0E5A58;
+  --color-secondary: #0D6E64;
   --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #D7EFEA;
-  --color-on-secondary-container: #0B3F3D;
-  --color-tertiary: #123C5D;
+  --color-secondary-container: #D4F1EC;
+  --color-on-secondary-container: #07453F;
+  --color-tertiary: #164A7A;
   --color-on-tertiary: #FFFFFF;
+  --color-ochre: #9C5E08;
   --color-error: #BA1A1A;
   --color-on-error: #FFFFFF;
-  --color-background: #F6F7F8;
-  --color-on-background: #0E141B;
-  --color-surface: #F6F7F8;
+  --color-background: #FAF6EE;
+  --color-on-background: #14191F;
+  --color-surface: #FAF6EE;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #EEF1F4;
-  --color-surface-container: #E5EAF0;
-  --color-surface-container-high: #DAE1EA;
-  --color-on-surface: #0E141B;
-  --color-on-surface-variant: #465362;
-  --color-outline: #647486;
-  --color-outline-variant: #D3DCE5;
-  --color-inverse-surface: #0E141B;
-  --color-inverse-surface-elevated: #161F2A;
-  --color-inverse-on-surface: #F1F4F7;
-  --color-inverse-primary: #F28B73;
+  --color-surface-container-low: #F1ECE1;
+  --color-surface-container: #E8E1D3;
+  --color-surface-container-high: #DDD4C3;
+  --color-on-surface: #14191F;
+  --color-on-surface-variant: #46505C;
+  --color-outline: #6E7782;
+  --color-outline-variant: #DDD5C7;
+  --color-inverse-surface: #0D141C;
+  --color-inverse-surface-elevated: #151F2B;
+  --color-inverse-on-surface: #F4F0E6;
+  --color-inverse-primary: #FF876C;
 
   --font-display: "Newsreader", Georgia, serif;
   --font-headline: "Newsreader", Georgia, serif;
@@ -38,8 +39,8 @@
   --font-label: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --text-display-lg: 3.25rem;
-  --text-display-lg--line-height: 3.55rem;
+  --text-display-lg: 3.375rem;
+  --text-display-lg--line-height: 3.65rem;
   --text-display-lg--letter-spacing: -0.025em;
   --text-display-lg--font-weight: 600;
 
@@ -105,17 +106,29 @@
 
 :root {
   color-scheme: light dark;
+  --in-oklab: ;
   --surface-page: var(--color-surface);
   --surface-elevated: var(--color-surface-container-lowest);
   --surface-subtle: var(--color-surface-container-low);
-  --surface-frosted: rgb(246 247 248 / 0.86);
+  --surface-frosted: rgb(250 246 238 / 0.88);
+  --surface-paper: #FAF6EE;
+
   --ink-primary: var(--color-on-surface);
   --ink-muted: var(--color-on-surface-variant);
-  --ink-subtle: #5C6B7C;
+  --ink-subtle: #5B6673;
   --rule-hairline: var(--color-outline-variant);
-  --accent-ink: var(--color-tertiary);
-  --accent-signal: var(--color-primary);
-  --accent-teal: var(--color-secondary);
+
+  --accent-ink: #164A7A;
+  --accent-signal: #C93B1E;
+  --accent-teal: #0D6E64;
+  --accent-ochre: #9C5E08;
+
+  --accent-ink-soft: color-mix(in oklab, #164A7A 10%, var(--surface-elevated));
+  --accent-signal-soft: color-mix(in oklab, #C93B1E 10%, var(--surface-elevated));
+  --accent-teal-soft: color-mix(in oklab, #0D6E64 11%, var(--surface-elevated));
+  --accent-ochre-soft: color-mix(in oklab, #9C5E08 11%, var(--surface-elevated));
+
+  --hero-band-shadow: 0 18px 42px -18px rgb(20 25 31 / 0.14);
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -125,18 +138,34 @@
   }
 }
 
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
 [data-theme="dark"] {
   --surface-page: var(--color-inverse-surface);
   --surface-elevated: var(--color-inverse-surface-elevated);
-  --surface-subtle: #131B24;
-  --surface-frosted: rgb(14 20 27 / 0.86);
+  --surface-subtle: #111A24;
+  --surface-frosted: rgb(13 20 28 / 0.88);
+
   --ink-primary: var(--color-inverse-on-surface);
-  --ink-muted: #B6C2CF;
-  --ink-subtle: #8C9BAA;
-  --rule-hairline: rgb(100 116 134 / 0.38);
-  --accent-ink: #89B4D4;
-  --accent-signal: var(--color-inverse-primary);
-  --accent-teal: #7FD1CA;
+  --ink-muted: #B8C3D0;
+  --ink-subtle: #8C99A8;
+  --rule-hairline: rgb(132 152 174 / 0.28);
+
+  --accent-ink: #7AB8F0;
+  --accent-signal: #FF876C;
+  --accent-teal: #5CD6C8;
+  --accent-ochre: #F2B857;
+
+  --accent-ink-soft: color-mix(in oklab, #7AB8F0 14%, var(--surface-elevated));
+  --accent-signal-soft: color-mix(in oklab, #FF876C 14%, var(--surface-elevated));
+  --accent-teal-soft: color-mix(in oklab, #5CD6C8 14%, var(--surface-elevated));
+  --accent-ochre-soft: color-mix(in oklab, #F2B857 14%, var(--surface-elevated));
+
+  --hero-band-shadow: 0 22px 48px -18px rgb(0 0 0 / 0.55);
 }
 
 html {
@@ -155,6 +184,24 @@ body {
   background-color: var(--surface-page);
   color: var(--ink-primary);
   text-rendering: optimizeLegibility;
+}
+
+.riso-spectrum-bar {
+  height: 3px;
+  background: linear-gradient(
+    to right var(--in-oklab),
+    var(--accent-ink),
+    var(--accent-teal),
+    var(--accent-ochre),
+    var(--accent-signal)
+  );
+}
+
+.hero-atmosphere {
+  background-image:
+    radial-gradient(620px 340px at 88% 12%, color-mix(in oklab, var(--accent-signal) 12%, transparent), transparent 70%),
+    radial-gradient(560px 360px at 66% 84%, color-mix(in oklab, var(--accent-teal) 12%, transparent), transparent 72%),
+    radial-gradient(520px 320px at 14% 20%, color-mix(in oklab, var(--accent-ink) 9%, transparent), transparent 72%);
 }
 
 @keyframes monograph-enter {
@@ -197,6 +244,15 @@ body {
   outline-offset: 2px;
 }
 
+@media (forced-colors: active) {
+  .riso-spectrum-bar {
+    background: Highlight;
+  }
+  .hero-atmosphere {
+    background-image: none;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -231,7 +287,7 @@ body {
   html,
   body {
     background: #FFFFFF !important;
-    color: #0E141B !important;
+    color: #14191F !important;
     font-size: 9.5pt;
     line-height: 1.42;
   }
@@ -242,7 +298,7 @@ body {
 
   #print-resume {
     display: block !important;
-    color: #0E141B !important;
+    color: #14191F !important;
     background: #FFFFFF !important;
   }
 

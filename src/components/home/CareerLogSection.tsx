@@ -7,6 +7,47 @@ import { useLens } from '../../context/LensContext';
 const FILTER_OPTIONS: DomainFilter[] = ['all', 'ai', 'cloud', 'leadership'];
 const LENS_OPTIONS: Lens[] = ['all', 'architect', 'leadership'];
 
+const ROLE_ACCENTS: Record<
+  string,
+  { dot: string; periodText: string; badgeBg: string }
+> = {
+  'bmw-subpo': {
+    dot: 'bg-[var(--accent-signal)]',
+    periodText: 'text-[var(--accent-signal)]',
+    badgeBg: 'var(--accent-signal-soft)',
+  },
+  'bmw-fto': {
+    dot: 'bg-[var(--accent-ink)]',
+    periodText: 'text-[var(--accent-ink)]',
+    badgeBg: 'var(--accent-ink-soft)',
+  },
+  'eqs-em': {
+    dot: 'bg-[var(--accent-teal)]',
+    periodText: 'text-[var(--accent-teal)]',
+    badgeBg: 'var(--accent-teal-soft)',
+  },
+  'eqs-sfe': {
+    dot: 'bg-[var(--accent-teal)]',
+    periodText: 'text-[var(--accent-teal)]',
+    badgeBg: 'var(--accent-teal-soft)',
+  },
+  elearnio: {
+    dot: 'bg-[var(--accent-ochre)]',
+    periodText: 'text-[var(--accent-ochre)]',
+    badgeBg: 'var(--accent-ochre-soft)',
+  },
+  tcs: {
+    dot: 'bg-[var(--accent-ink)]',
+    periodText: 'text-[var(--accent-ink)]',
+    badgeBg: 'var(--accent-ink-soft)',
+  },
+  etecsa: {
+    dot: 'bg-[var(--ink-subtle)]',
+    periodText: 'text-[var(--ink-muted)]',
+    badgeBg: 'var(--surface-subtle)',
+  },
+};
+
 export function CareerLogSection() {
   const { locale, t } = useLanguage();
   const { lens, setLens } = useLens();
@@ -76,7 +117,7 @@ export function CareerLogSection() {
                     onClick={() => setLens(lensKey)}
                     className={`min-h-7 px-2.5 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--surface-elevated)] text-[var(--accent-ink)] shadow-2xs border border-[var(--rule-hairline)]'
+                        ? 'bg-secondary text-on-secondary border border-secondary'
                         : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent'
                     }`}
                   >
@@ -89,10 +130,15 @@ export function CareerLogSection() {
         </div>
       </div>
 
-      {/* Unified Chronological Executive Ledger */}
-      <div className="divide-y divide-[var(--rule-hairline)] border-b border-[var(--rule-hairline)]">
+      {/* Color-Coded Chronological Timeline */}
+      <div className="relative pl-6 md:pl-8 before:content-[''] before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-[2px] before:bg-[var(--rule-hairline)] flex flex-col gap-4">
         {filteredRoles.map((role) => {
           const isExpanded = Boolean(expandedRoles[role.id]);
+          const accent = ROLE_ACCENTS[role.id] || {
+            dot: 'bg-[var(--accent-ink)]',
+            periodText: 'text-[var(--accent-ink)]',
+            badgeBg: 'var(--accent-ink-soft)',
+          };
 
           const sortedBullets = [...role.bullets].sort((a, b) => {
             if (lens === 'all') return 0;
@@ -104,11 +150,20 @@ export function CareerLogSection() {
           return (
             <article
               key={role.id}
-              className="py-6 first:pt-2 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8"
+              className="relative rounded-md border border-[var(--rule-hairline)] bg-[var(--surface-elevated)] p-5 md:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8"
             >
+              {/* Timeline Marker Dot */}
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[24px] md:-left-[32px] top-6 w-3.5 h-3.5 rounded-full ring-4 ring-[var(--surface-page)] ${accent.dot}`}
+              />
+
               {/* Left 3 Cols: Chronology & Location */}
-              <div className="md:col-span-3 flex flex-col gap-1">
-                <span className="font-mono text-mono-md text-[var(--accent-ink)] tabular-nums">
+              <div className="md:col-span-3 flex flex-col gap-1.5 items-start">
+                <span
+                  className={`font-mono text-mono-sm px-2.5 py-0.5 rounded-full tabular-nums ${accent.periodText}`}
+                  style={{ backgroundColor: accent.badgeBg }}
+                >
                   {role.period[locale]}
                 </span>
                 <span className="font-label text-label-sm text-[var(--ink-muted)]">
@@ -128,7 +183,7 @@ export function CareerLogSection() {
                       type="button"
                       onClick={() => toggleRole(role.id)}
                       aria-expanded={isExpanded}
-                      className="min-h-8 inline-flex items-center gap-1 self-start sm:self-auto font-label text-label-sm text-[var(--accent-ink)] hover:underline cursor-pointer shrink-0"
+                      className={`min-h-8 inline-flex items-center gap-1 self-start sm:self-auto font-label text-label-sm hover:underline cursor-pointer shrink-0 ${accent.periodText}`}
                     >
                       <span>{isExpanded ? t.actions.hideBullets : t.actions.showBullets}</span>
                       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
@@ -142,18 +197,22 @@ export function CareerLogSection() {
                   {role.cardSummary[locale]}
                 </p>
 
+                {role.highlights.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {role.highlights.map((chip, idx) => (
+                      <span
+                        key={idx}
+                        className={`font-mono text-mono-sm px-2.5 py-0.5 rounded-sm ${accent.periodText}`}
+                        style={{ backgroundColor: accent.badgeBg }}
+                      >
+                        {chip[locale]}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 {isExpanded && role.bullets.length > 0 && (
-                  <div className="pt-3 mt-1 border-t border-[var(--rule-hairline)] flex flex-col gap-3">
-                    <div className="flex flex-wrap gap-2">
-                      {role.highlights.map((chip, idx) => (
-                        <span
-                          key={idx}
-                          className="font-mono text-mono-sm px-2.5 py-0.5 rounded-sm bg-[var(--surface-subtle)] text-[var(--accent-signal)] border border-[var(--rule-hairline)]"
-                        >
-                          {chip[locale]}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="pt-3 mt-1 border-t border-[var(--rule-hairline)]">
                     <ul className="list-disc pl-5 flex flex-col gap-2 max-w-[68ch]">
                       {sortedBullets.map((bullet, bIdx) => {
                         const isLensMatch = lens === 'all' || bullet.tags.includes(lens);

@@ -5,6 +5,30 @@ import { useLens } from '../../context/LensContext';
 
 const LENS_OPTIONS: Lens[] = ['all', 'architect', 'leadership'];
 
+const LENS_ACCENTS: Record<Lens, string> = {
+  all: 'bg-tertiary text-on-tertiary border-tertiary',
+  architect: 'bg-secondary text-on-secondary border-secondary',
+  leadership: 'bg-primary text-on-primary border-primary',
+};
+
+const PRINCIPLE_ACCENTS = [
+  {
+    text: 'text-[var(--accent-signal)]',
+    bg: 'var(--accent-signal-soft)',
+    border: 'border-l-[var(--accent-signal)]',
+  },
+  {
+    text: 'text-[var(--accent-teal)]',
+    bg: 'var(--accent-teal-soft)',
+    border: 'border-l-[var(--accent-teal)]',
+  },
+  {
+    text: 'text-[var(--accent-ink)]',
+    bg: 'var(--accent-ink-soft)',
+    border: 'border-l-[var(--accent-ink)]',
+  },
+];
+
 function formatPrincipleTitle(badge: string): { index: string; label: string } {
   const parts = badge.split('·');
   if (parts.length < 2) {
@@ -12,8 +36,7 @@ function formatPrincipleTitle(badge: string): { index: string; label: string } {
   }
   const indexMatch = parts[0].match(/\d+/);
   const index = indexMatch ? indexMatch[0] : '';
-  const rawLabel = parts.slice(1).join('·').trim().toLowerCase();
-  const label = rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1);
+  const label = parts.slice(1).join('·').trim();
   return { index, label };
 }
 
@@ -28,7 +51,7 @@ export function PerspectiveSection() {
       aria-labelledby="perspective-heading"
       className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-2"
     >
-      {/* Left: Executive Perspective & Lens Switcher */}
+      {/* Left: Role Perspective & Lens Switcher */}
       <div className="lg:col-span-6 flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-hairline)] pb-3">
           <h2
@@ -51,10 +74,10 @@ export function PerspectiveSection() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setLens(lensKey)}
-                  className={`min-h-8 px-3 py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                  className={`min-h-8 px-3 py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change cursor-pointer border ${
                     selected
-                      ? 'bg-[var(--surface-elevated)] text-[var(--accent-ink)] shadow-2xs border border-[var(--rule-hairline)]'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent'
+                      ? LENS_ACCENTS[lensKey]
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border-transparent'
                   }`}
                 >
                   {LENSES[lensKey].shortLabel[locale]}
@@ -64,7 +87,10 @@ export function PerspectiveSection() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="rounded-md border border-[var(--rule-hairline)] bg-[var(--surface-elevated)] p-6 flex flex-col gap-3">
+          <span className="font-mono text-mono-sm text-[var(--accent-teal)]">
+            {activeLens.subtitle[locale]}
+          </span>
           <h3 className="font-title text-title-lg text-[var(--accent-ink)]">
             {activeLens.headline[locale]}
           </h3>
@@ -82,14 +108,21 @@ export function PerspectiveSection() {
           </h2>
         </div>
 
-        <ol className="divide-y divide-[var(--rule-hairline)] border-b border-[var(--rule-hairline)]">
+        <ol className="flex flex-col gap-3">
           {OPERATING_PRINCIPLES.map((principle, idx) => {
             const { index, label } = formatPrincipleTitle(principle.badge[locale]);
+            const accent = PRINCIPLE_ACCENTS[idx % PRINCIPLE_ACCENTS.length];
             return (
-              <li key={idx} className="py-4 first:pt-1 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
-                <div className="sm:col-span-5 flex items-baseline gap-2.5">
+              <li
+                key={idx}
+                className={`rounded-md border border-[var(--rule-hairline)] border-l-4 ${accent.border} bg-[var(--surface-elevated)] p-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline`}
+              >
+                <div className="sm:col-span-5 flex items-center gap-2.5">
                   {index && (
-                    <span className="font-mono text-mono-sm text-[var(--accent-signal)] tabular-nums">
+                    <span
+                      className={`font-mono text-mono-sm px-2 py-0.5 rounded-sm tabular-nums ${accent.text}`}
+                      style={{ backgroundColor: accent.bg }}
+                    >
                       {index}
                     </span>
                   )}

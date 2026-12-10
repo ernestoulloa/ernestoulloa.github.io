@@ -18,7 +18,7 @@ function renderInline(text: string): React.ReactNode[] {
     const token = match[0];
     if (token.startsWith('**') && token.endsWith('**')) {
       tokens.push(
-        <strong key={keyIdx++} className="font-semibold text-on-surface dark:text-inverse-on-surface">
+        <strong key={keyIdx++} className="font-semibold text-[var(--ink-primary)]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -32,7 +32,7 @@ function renderInline(text: string): React.ReactNode[] {
       tokens.push(
         <code
           key={keyIdx++}
-          className="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-surface-container-low text-primary dark:bg-inverse-surface-elevated dark:text-inverse-primary"
+          className="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] text-[var(--accent-signal)] border border-[var(--rule-hairline)]"
         >
           {token.slice(1, -1)}
         </code>
@@ -47,7 +47,7 @@ function renderInline(text: string): React.ReactNode[] {
             href={href}
             target={href.startsWith('http') ? '_blank' : undefined}
             rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="text-tertiary dark:text-inverse-primary underline underline-offset-2 hover:opacity-80"
+            className="text-[var(--accent-ink)] underline underline-offset-2 hover:opacity-80"
           >
             {label}
           </a>
@@ -91,7 +91,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <pre
           key={keyIdx++}
-          className="bg-inverse-surface text-inverse-on-surface rounded-md border border-outline/60 p-5 font-mono text-mono-sm overflow-x-auto leading-relaxed"
+          className="bg-inverse-surface text-inverse-on-surface rounded-md border border-[var(--rule-hairline)] p-5 font-mono text-mono-sm overflow-x-auto leading-relaxed"
         >
           <code>{codeLines.join('\n')}</code>
         </pre>
@@ -103,7 +103,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <h2
           key={keyIdx++}
-          className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface dark:text-inverse-on-surface pt-2"
+          className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--ink-primary)] pt-2"
         >
           {renderInline(line.slice(3).trim())}
         </h2>
@@ -116,7 +116,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <h3
           key={keyIdx++}
-          className="font-headline text-headline-md text-on-surface dark:text-inverse-on-surface pt-1"
+          className="font-headline text-headline-md text-[var(--ink-primary)] pt-1"
         >
           {renderInline(line.slice(4).trim())}
         </h3>
@@ -134,7 +134,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <blockquote
           key={keyIdx++}
-          className="p-5 rounded-md bg-surface-container-low dark:bg-inverse-surface-elevated border border-outline-variant dark:border-outline/60 text-body-lg text-on-surface dark:text-inverse-on-surface"
+          className="p-5 rounded-md bg-[var(--surface-subtle)] border border-[var(--rule-hairline)] border-l-4 border-l-[var(--accent-teal)] text-body-lg text-[var(--ink-primary)]"
         >
           {renderInline(quoteLines.join(' '))}
         </blockquote>
@@ -151,7 +151,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <ul
           key={keyIdx++}
-          className="list-disc pl-6 flex flex-col gap-2 text-body-lg text-on-surface-variant dark:text-inverse-on-surface/85"
+          className="list-disc pl-6 flex flex-col gap-2 text-body-lg text-[var(--ink-muted)]"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
@@ -176,10 +176,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
     }
 
     blocks.push(
-      <p
-        key={keyIdx++}
-        className="font-body text-body-lg text-on-surface-variant dark:text-inverse-on-surface/85 text-pretty"
-      >
+      <p key={keyIdx++} className="font-body text-body-lg text-[var(--ink-muted)] text-pretty">
         {renderInline(paraLines.join(' '))}
       </p>
     );

@@ -29,17 +29,18 @@ export function Header() {
     `min-h-9 inline-flex items-center font-label text-label-lg transition-colors duration-state-change whitespace-nowrap ${
       active
         ? 'text-[var(--accent-ink)] underline decoration-[var(--accent-signal)] decoration-2 underline-offset-8'
-        : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+        : 'text-[var(--ink-muted)] hover:text-[var(--accent-ink)]'
     }`;
 
   const outlineBtnClass =
-    'min-h-9 border border-[var(--rule-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]';
+    'min-h-9 border border-[var(--rule-hairline)] bg-[var(--surface-elevated)]/70 text-[var(--ink-primary)] hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]';
 
   return (
     <header
       className="no-print sticky top-0 z-40 border-b border-[var(--rule-hairline)] backdrop-blur-md"
       style={{ backgroundColor: 'var(--surface-frosted)' }}
     >
+      <div className="riso-spectrum-bar w-full" aria-hidden="true" />
       <div className="max-w-[1180px] mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-4">
         {/* Left: Typographic Brand or Contextual Article Back Link */}
         {isArticle ? (
@@ -58,9 +59,13 @@ export function Header() {
             </span>
             <Link
               to="/"
-              className="font-display text-title-lg tracking-tight text-[var(--ink-primary)] whitespace-nowrap hidden sm:inline-block"
+              className="font-display text-title-lg tracking-tight text-[var(--ink-primary)] whitespace-nowrap hidden sm:inline-flex items-center gap-1.5"
             >
-              Ernesto.Log
+              <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-signal)]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-teal)]" />
+              </span>
+              <span>Ernesto.Log</span>
             </Link>
           </div>
         ) : (
@@ -69,10 +74,10 @@ export function Header() {
               to="/"
               className="font-display text-xl font-semibold tracking-tight text-[var(--ink-primary)] whitespace-nowrap inline-flex items-center gap-2"
             >
-              <span
-                className="inline-block w-2 h-2 rounded-xs bg-[var(--accent-signal)]"
-                aria-hidden="true"
-              />
+              <span className="inline-flex items-center gap-1" aria-hidden="true">
+                <span className="w-2 h-2 rounded-xs bg-[var(--accent-signal)]" />
+                <span className="w-2 h-2 rounded-full bg-[var(--accent-teal)]" />
+              </span>
               <span>Ernesto.Log</span>
             </Link>
           </div>
@@ -136,7 +141,7 @@ export function Header() {
             aria-pressed={isDark}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change whitespace-nowrap cursor-pointer ${outlineBtnClass}`}
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[16px] text-[var(--accent-ochre)]" aria-hidden="true">
               {isDark ? 'light_mode' : 'dark_mode'}
             </span>
             <span className="hidden xl:inline">
@@ -150,7 +155,7 @@ export function Header() {
             onClick={handlePrint}
             className={`hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change whitespace-nowrap cursor-pointer ${outlineBtnClass}`}
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[16px] text-[var(--accent-teal)]" aria-hidden="true">
               print
             </span>
             <span>{t.actions.exportPdf}</span>
@@ -164,7 +169,7 @@ export function Header() {
             className={`hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change whitespace-nowrap ${outlineBtnClass}`}
           >
             <span>{t.actions.linkedin}</span>
-            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[15px] text-[var(--accent-ink)]" aria-hidden="true">
               open_in_new
             </span>
           </a>
