@@ -1,134 +1,77 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 @theme {
-  --color-primary: #C93B1E;
-  --color-on-primary: #FFFFFF;
-  --color-primary-container: #A82E15;
-  --color-on-primary-container: #FFFFFF;
-  --color-secondary: #0D6E64;
-  --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #D4F1EC;
-  --color-on-secondary-container: #07453F;
-  --color-tertiary: #164A7A;
-  --color-on-tertiary: #FFFFFF;
-  --color-ochre: #9C5E08;
-  --color-error: #BA1A1A;
-  --color-on-error: #FFFFFF;
-  --color-background: #FAF6EE;
-  --color-on-background: #14191F;
-  --color-surface: #FAF6EE;
-  --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F1ECE1;
-  --color-surface-container: #E8E1D3;
-  --color-surface-container-high: #DDD4C3;
-  --color-on-surface: #14191F;
-  --color-on-surface-variant: #46505C;
-  --color-outline: #6E7782;
-  --color-outline-variant: #DDD5C7;
-  --color-inverse-surface: #0D141C;
-  --color-inverse-surface-elevated: #151F2B;
-  --color-inverse-on-surface: #F4F0E6;
-  --color-inverse-primary: #FF876C;
+  --color-primary: #d9633f;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #bf5231;
+  --color-on-primary-container: #ffffff;
+  --color-secondary: #075a9c;
+  --color-on-secondary: #f4f1e9;
+  --color-secondary-container: #d5e5f1;
+  --color-on-secondary-container: #172632;
+  --color-tertiary: #075a9c;
+  --color-on-tertiary: #f4f1e9;
+  --color-background: #f4f2ed;
+  --color-on-background: #172632;
+  --color-surface: #f4f2ed;
+  --color-surface-container-lowest: #faf9f5;
+  --color-surface-container-low: #ece9e2;
+  --color-surface-container: #e4e0d8;
+  --color-surface-container-high: #d4d8da;
+  --color-on-surface: #172632;
+  --color-on-surface-variant: #68747d;
+  --color-outline: #68747d;
+  --color-outline-variant: #d4d8da;
+  --color-inverse-surface: #101820;
+  --color-inverse-surface-elevated: #17232d;
+  --color-inverse-on-surface: #edf2f5;
+  --color-inverse-primary: #ee7652;
 
-  --font-display: "Newsreader", Georgia, serif;
-  --font-headline: "Newsreader", Georgia, serif;
-  --font-title: "IBM Plex Sans", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-label: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-
-  --text-display-lg: 3.375rem;
-  --text-display-lg--line-height: 3.65rem;
-  --text-display-lg--letter-spacing: -0.025em;
-  --text-display-lg--font-weight: 600;
-
-  --text-display-lg-mobile: 2.125rem;
-  --text-display-lg-mobile--line-height: 2.45rem;
-  --text-display-lg-mobile--letter-spacing: -0.02em;
-  --text-display-lg-mobile--font-weight: 600;
-
-  --text-headline-lg: 2rem;
-  --text-headline-lg--line-height: 2.35rem;
-  --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 600;
-
-  --text-headline-lg-mobile: 1.5625rem;
-  --text-headline-lg-mobile--line-height: 1.95rem;
-  --text-headline-lg-mobile--letter-spacing: -0.015em;
-  --text-headline-lg-mobile--font-weight: 600;
-
-  --text-headline-md: 1.375rem;
-  --text-headline-md--line-height: 1.75rem;
-  --text-headline-md--letter-spacing: -0.015em;
-  --text-headline-md--font-weight: 600;
-
-  --text-title-lg: 1.0625rem;
-  --text-title-lg--line-height: 1.45rem;
-  --text-title-lg--font-weight: 600;
-
-  --text-title-md: 0.9375rem;
-  --text-title-md--line-height: 1.375rem;
-  --text-title-md--font-weight: 600;
-
-  --text-body-lg: 1rem;
-  --text-body-lg--line-height: 1.625rem;
-  --text-body-lg--font-weight: 400;
-
-  --text-body-md: 0.9375rem;
-  --text-body-md--line-height: 1.5rem;
-  --text-body-md--font-weight: 400;
-
-  --text-label-lg: 0.875rem;
-  --text-label-lg--line-height: 1.25rem;
-  --text-label-lg--font-weight: 500;
-
-  --text-label-sm: 0.8125rem;
-  --text-label-sm--line-height: 1.125rem;
-  --text-label-sm--font-weight: 500;
-
-  --text-mono-md: 0.8125rem;
-  --text-mono-md--line-height: 1.125rem;
-  --text-mono-md--font-weight: 500;
-
-  --text-mono-sm: 0.75rem;
-  --text-mono-sm--line-height: 1rem;
-  --text-mono-sm--font-weight: 500;
-
-  --transition-duration-state-change: 150ms;
-  --transition-duration-surface-enter: 240ms;
-  --transition-duration-surface-exit: 150ms;
-  --transition-timing-function-state-change: ease-out;
-  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
-  --transition-timing-function-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-headline: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-title: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-label: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light dark;
-  --in-oklab: ;
-  --surface-page: var(--color-surface);
-  --surface-elevated: var(--color-surface-container-lowest);
-  --surface-subtle: var(--color-surface-container-low);
-  --surface-frosted: rgb(250 246 238 / 0.88);
-  --surface-paper: #FAF6EE;
 
-  --ink-primary: var(--color-on-surface);
-  --ink-muted: var(--color-on-surface-variant);
-  --ink-subtle: #5B6673;
-  --rule-hairline: var(--color-outline-variant);
+  /* Figma Make core tokens (Light) */
+  --ink: #172632;
+  --muted: #68747d;
+  --paper: #f4f2ed;
+  --card: #faf9f5;
+  --line: #d4d8da;
+  --accent: #d9633f;
+  --cobalt: #075a9c;
+  --cobalt-ink: #f4f1e9;
+  --status-green: #50a16d;
+  --arc-sand: #d3a999;
 
-  --accent-ink: #164A7A;
-  --accent-signal: #C93B1E;
-  --accent-teal: #0D6E64;
-  --accent-ochre: #9C5E08;
+  /* Semantic aliases for shared components */
+  --surface-page: var(--paper);
+  --surface-elevated: var(--card);
+  --surface-subtle: #ece9e2;
+  --surface-frosted: color-mix(in srgb, var(--paper) 92%, transparent);
+  --ink-primary: var(--ink);
+  --ink-muted: var(--muted);
+  --ink-subtle: #7e8a93;
+  --rule-hairline: var(--line);
 
-  --accent-ink-soft: color-mix(in oklab, #164A7A 10%, var(--surface-elevated));
-  --accent-signal-soft: color-mix(in oklab, #C93B1E 10%, var(--surface-elevated));
-  --accent-teal-soft: color-mix(in oklab, #0D6E64 11%, var(--surface-elevated));
-  --accent-ochre-soft: color-mix(in oklab, #9C5E08 11%, var(--surface-elevated));
+  --accent-ink: var(--cobalt);
+  --accent-signal: var(--accent);
+  --accent-teal: var(--cobalt);
+  --accent-ochre: var(--accent);
 
-  --hero-band-shadow: 0 18px 42px -18px rgb(20 25 31 / 0.14);
+  --accent-ink-soft: color-mix(in srgb, var(--cobalt) 10%, var(--card));
+  --accent-signal-soft: color-mix(in srgb, var(--accent) 11%, var(--card));
+  --accent-teal-soft: color-mix(in srgb, var(--cobalt) 10%, var(--card));
+  --accent-ochre-soft: color-mix(in srgb, var(--accent) 11%, var(--card));
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -138,94 +81,231 @@
   }
 }
 
-@supports (background: linear-gradient(in oklab, white, black)) {
-  :root {
-    --in-oklab: in oklab;
-  }
+[data-theme="dark"],
+.dark {
+  /* Figma Make core tokens (Dark) */
+  --ink: #edf2f5;
+  --muted: #9ba8b0;
+  --paper: #101820;
+  --card: #17232d;
+  --line: #33434f;
+  --accent: #ee7652;
+  --cobalt: #d5e5f1;
+  --cobalt-ink: #172632;
+
+  --surface-page: var(--paper);
+  --surface-elevated: var(--card);
+  --surface-subtle: #141f29;
+  --surface-frosted: color-mix(in srgb, var(--paper) 92%, transparent);
+  --ink-primary: var(--ink);
+  --ink-muted: var(--muted);
+  --ink-subtle: #7c8d99;
+  --rule-hairline: var(--line);
+
+  --accent-ink: #8bc1eb;
+  --accent-signal: var(--accent);
+  --accent-teal: #8bc1eb;
+  --accent-ochre: var(--accent);
+
+  --accent-ink-soft: color-mix(in srgb, #8bc1eb 14%, var(--card));
+  --accent-signal-soft: color-mix(in srgb, var(--accent) 14%, var(--card));
+  --accent-teal-soft: color-mix(in srgb, #8bc1eb 14%, var(--card));
+  --accent-ochre-soft: color-mix(in srgb, var(--accent) 14%, var(--card));
 }
 
-[data-theme="dark"] {
-  --surface-page: var(--color-inverse-surface);
-  --surface-elevated: var(--color-inverse-surface-elevated);
-  --surface-subtle: #111A24;
-  --surface-frosted: rgb(13 20 28 / 0.88);
-
-  --ink-primary: var(--color-inverse-on-surface);
-  --ink-muted: #B8C3D0;
-  --ink-subtle: #8C99A8;
-  --rule-hairline: rgb(132 152 174 / 0.28);
-
-  --accent-ink: #7AB8F0;
-  --accent-signal: #FF876C;
-  --accent-teal: #5CD6C8;
-  --accent-ochre: #F2B857;
-
-  --accent-ink-soft: color-mix(in oklab, #7AB8F0 14%, var(--surface-elevated));
-  --accent-signal-soft: color-mix(in oklab, #FF876C 14%, var(--surface-elevated));
-  --accent-teal-soft: color-mix(in oklab, #5CD6C8 14%, var(--surface-elevated));
-  --accent-ochre-soft: color-mix(in oklab, #F2B857 14%, var(--surface-elevated));
-
-  --hero-band-shadow: 0 22px 48px -18px rgb(0 0 0 / 0.55);
-}
-
-html {
-  scroll-padding-top: 76px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--paper);
+    color: var(--ink);
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  background-color: var(--surface-page);
-  color: var(--ink-primary);
-  text-rendering: optimizeLegibility;
+/* Figma Make Typography Helpers */
+.fm-eyebrow,
+.fm-tag {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-.riso-spectrum-bar {
-  height: 3px;
-  background: linear-gradient(
-    to right var(--in-oklab),
-    var(--accent-ink),
-    var(--accent-teal),
-    var(--accent-ochre),
-    var(--accent-signal)
-  );
+.fm-section-pad {
+  padding-inline: clamp(24px, 7.5vw, 116px);
 }
 
-.hero-atmosphere {
+.fm-header-pad {
+  padding-inline: clamp(24px, 5vw, 78px);
+}
+
+/* Hero orbital ring + geometric portrait tile */
+.fm-hero-orbit::before {
+  content: "";
+  width: 48vw;
+  height: 48vw;
+  min-width: 600px;
+  min-height: 600px;
+  position: absolute;
+  right: -22vw;
+  top: 80px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fm-status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--status-green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(80, 161, 109, 0.17);
+  flex-shrink: 0;
+}
+
+.fm-portrait {
+  min-height: 430px;
+  position: relative;
+  overflow: hidden;
+  color: var(--cobalt-ink);
+  background: var(--cobalt);
+}
+
+@media (max-width: 900px) {
+  .fm-portrait {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fm-portrait {
+    min-height: 300px;
+  }
+}
+
+.fm-portrait-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
   background-image:
-    radial-gradient(620px 340px at 88% 12%, color-mix(in oklab, var(--accent-signal) 12%, transparent), transparent 70%),
-    radial-gradient(560px 360px at 66% 84%, color-mix(in oklab, var(--accent-teal) 12%, transparent), transparent 72%),
-    radial-gradient(520px 320px at 14% 20%, color-mix(in oklab, var(--accent-ink) 9%, transparent), transparent 72%);
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-@keyframes monograph-enter {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
+.fm-portrait-orb {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  left: -35px;
+  top: 70px;
+  background: var(--accent);
+  border-radius: 50%;
 }
 
-.hero-enter {
-  opacity: 1;
-  translate: 0 0;
+.fm-portrait-arc {
+  position: absolute;
+  width: 280px;
+  height: 380px;
+  right: -80px;
+  bottom: -100px;
+  background: var(--arc-sand);
+  border-radius: 45% 45% 0 0;
+  transform: rotate(-18deg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-enter {
-    animation: monograph-enter 380ms cubic-bezier(0.2, 0, 0, 1) both;
-  }
+.fm-portrait-monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(90px, 12vw, 175px);
+  letter-spacing: -0.15em;
+  mix-blend-mode: overlay;
+  transform: translateX(-10px);
+  user-select: none;
 }
 
+/* Cobalt Stories Band */
+.fm-stories-band {
+  color: var(--cobalt-ink);
+  background: var(--cobalt);
+}
+
+.fm-stories-band .fm-tag {
+  color: #ffd3c4;
+}
+
+[data-theme="dark"] .fm-stories-band .fm-tag,
+.dark .fm-stories-band .fm-tag {
+  color: #b84422;
+}
+
+.fm-story-card {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.fm-story-card:hover,
+.fm-story-card:focus-within {
+  transform: translateY(-6px);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+
+.fm-story-muted {
+  color: color-mix(in srgb, currentColor 68%, transparent);
+}
+
+.fm-story-arrow {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fm-story-card:hover .fm-story-arrow {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-color: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+/* Material Symbols fallback helper */
 .material-symbols-outlined {
   display: inline-block;
   width: 1em;
@@ -239,30 +319,15 @@ body {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
-}
-
-@media (forced-colors: active) {
-  .riso-spectrum-bar {
-    background: Highlight;
-  }
-  .hero-atmosphere {
-    background-image: none;
-  }
-}
-
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
   z-index: 200;
   padding: 10px 16px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 500;
-  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .skip-link:focus {
@@ -286,8 +351,8 @@ body {
 
   html,
   body {
-    background: #FFFFFF !important;
-    color: #14191F !important;
+    background: #ffffff !important;
+    color: #172632 !important;
     font-size: 9.5pt;
     line-height: 1.42;
   }
@@ -298,8 +363,8 @@ body {
 
   #print-resume {
     display: block !important;
-    color: #14191F !important;
-    background: #FFFFFF !important;
+    color: #172632 !important;
+    background: #ffffff !important;
   }
 
   .print-avoid-break {

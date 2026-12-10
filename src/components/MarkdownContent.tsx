@@ -18,7 +18,7 @@ function renderInline(text: string): React.ReactNode[] {
     const token = match[0];
     if (token.startsWith('**') && token.endsWith('**')) {
       tokens.push(
-        <strong key={keyIdx++} className="font-semibold text-[var(--ink-primary)]">
+        <strong key={keyIdx++} className="font-semibold text-[var(--ink)]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -32,7 +32,7 @@ function renderInline(text: string): React.ReactNode[] {
       tokens.push(
         <code
           key={keyIdx++}
-          className="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] text-[var(--accent-signal)] border border-[var(--rule-hairline)]"
+          className="font-mono text-[12px] px-1.5 py-0.5 bg-[var(--card)] text-[var(--accent)] border border-[var(--line)]"
         >
           {token.slice(1, -1)}
         </code>
@@ -47,7 +47,7 @@ function renderInline(text: string): React.ReactNode[] {
             href={href}
             target={href.startsWith('http') ? '_blank' : undefined}
             rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="text-[var(--accent-ink)] underline underline-offset-2 hover:opacity-80"
+            className="text-[var(--accent)] underline underline-offset-4 hover:opacity-80"
           >
             {label}
           </a>
@@ -91,7 +91,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <pre
           key={keyIdx++}
-          className="bg-inverse-surface text-inverse-on-surface rounded-md border border-[var(--rule-hairline)] p-5 font-mono text-mono-sm overflow-x-auto leading-relaxed"
+          className="bg-[#101820] text-[#edf2f5] border border-[var(--line)] p-5 font-mono text-[12px] overflow-x-auto leading-relaxed"
         >
           <code>{codeLines.join('\n')}</code>
         </pre>
@@ -103,7 +103,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <h2
           key={keyIdx++}
-          className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--ink-primary)] pt-2"
+          className="text-[26px] md:text-[28px] font-semibold tracking-[-0.035em] text-[var(--ink)] pt-4"
         >
           {renderInline(line.slice(3).trim())}
         </h2>
@@ -116,7 +116,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <h3
           key={keyIdx++}
-          className="font-headline text-headline-md text-[var(--ink-primary)] pt-1"
+          className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--ink)] pt-2"
         >
           {renderInline(line.slice(4).trim())}
         </h3>
@@ -134,7 +134,8 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <blockquote
           key={keyIdx++}
-          className="p-5 rounded-md bg-[var(--surface-subtle)] border border-[var(--rule-hairline)] border-l-4 border-l-[var(--accent-teal)] text-body-lg text-[var(--ink-primary)]"
+          className="my-6 pl-7 border-l-2 border-[var(--accent)] text-[var(--accent)] text-[clamp(22px,2.4vw,32px)] leading-[1.4]"
+          style={{ fontFamily: 'var(--font-serif)' }}
         >
           {renderInline(quoteLines.join(' '))}
         </blockquote>
@@ -151,7 +152,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       blocks.push(
         <ul
           key={keyIdx++}
-          className="list-disc pl-6 flex flex-col gap-2 text-body-lg text-[var(--ink-muted)]"
+          className="list-disc pl-6 flex flex-col gap-2.5 text-[16px] md:text-[17px] leading-[1.85] text-[var(--muted)]"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
@@ -176,11 +177,11 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
     }
 
     blocks.push(
-      <p key={keyIdx++} className="font-body text-body-lg text-[var(--ink-muted)] text-pretty">
+      <p key={keyIdx++} className="text-[16px] md:text-[17px] leading-[1.9] text-[var(--muted)] text-pretty">
         {renderInline(paraLines.join(' '))}
       </p>
     );
   }
 
-  return <div className="flex flex-col gap-4">{blocks}</div>;
+  return <div className="flex flex-col gap-5">{blocks}</div>;
 }

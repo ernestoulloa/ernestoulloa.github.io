@@ -8,20 +8,20 @@ period: "07/2025 – Presente"
 location: "Múnich"
 readTime: "5 min de lectura"
 title: "Llevar flujos de IA agéntica a producción sin romper nada"
-excerpt: "La IA en empresa falla cuando tratamos los LLMs como cajas mágicas. En BMW Group - Financial Services automatizamos flujos de desarrollo con pipelines de IA agéntica, guardrails de validación, umbrales de confianza y verificación humana (HITL), bajando un 50% el tiempo de desarrollo."
+excerpt: "La IA en empresa falla cuando tratamos los LLMs como cajas mágicas. En BMW Group - Financial Services automatizamos flujos de desarrollo con pipelines de IA agéntica, guardrails de validación, umbrales de confianza y verificación humana (HITL), bajando un 30% el tiempo de desarrollo."
 quickNoteLead: "La regla de oro:"
 quickNote: "Cada paso automatizado pasa por guardrails de validación, umbrales de confianza y límites de verificación humana (HITL), subiendo la eficiencia operativa un 40% en 12 meses."
 image: "/images/story_agentic_ai.jpg"
 imageAlt: "Ilustración editorial de flujos de IA agéntica con puntos de control humanos"
 figureCaption: "FIG 01 · PIPELINES DE IA CON PUNTOS DE CONTROL HITL"
-figureMetric: "-50% TIEMPO DEV"
+figureMetric: "-30% TIEMPO DEV"
 tags: ["IA Agéntica", "HITL", "Cumplimiento"]
 schematicId: "agentic-ai"
 guardrailsHeading: "2. Los cuatro límites que pusimos en marcha"
 guardrails:
   - badge: "GUARDRAIL 01"
     title: "Automatización del flujo"
-    description: "Automatizamos flujos repetitivos de desarrollo con pipelines de IA agéntica, recortando un 50% el tiempo de desarrollo."
+    description: "Automatizamos flujos repetitivos de desarrollo con pipelines de IA agéntica, recortando un 30% el tiempo de desarrollo."
   - badge: "GUARDRAIL 02"
     title: "Guardrails de validación"
     description: "Todo cambio generado pasa por comprobaciones automáticas de tipos, reglas de cumplimiento y tests de regresión antes de llegar a revisión."
@@ -40,7 +40,7 @@ specBlock:
     hitl_required_for: [api_contract_change, db_migration, prod_deploy]
     validation_gates: [schema_contract_check, compliance_audit, regression_suite]
 outcomes:
-  - value: "-50%"
+  - value: "-30%"
     label: "Ciclo de desarrollo"
     accent: "primary"
   - value: "+40%"
@@ -61,4 +61,4 @@ En vez de automatizar sin frenos, diseñamos estos pipelines de IA agéntica com
 
 ## 3. Llevarlo a equipos distribuidos
 
-Una herramienta nueva por sí sola no cambia la velocidad de entrega. Entre equipos distribuidos internos y offshore, combinamos los pipelines agénticos con arquitecturas conformes a regulación y prácticas estandarizadas. En 12 meses, el tiempo de desarrollo bajó un 50% y la eficiencia operativa subió un 40%.
+Una herramienta nueva por sí sola no cambia la velocidad de entrega. Entre equipos distribuidos internos y offshore, combinamos los pipelines agénticos con arquitecturas conformes a regulación y prácticas estandarizadas. En 12 meses, el tiempo de desarrollo bajó un 30% y la eficiencia operativa subió un 40%.

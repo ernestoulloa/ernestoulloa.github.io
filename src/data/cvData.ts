@@ -99,7 +99,7 @@ export const PROFILE: Profile = {
 
 export const HERO_METRICS: MetricItem[] = [
   {
-    value: '-50%',
+    value: '-30%',
     label: {
       en: 'Dev time with agentic AI',
       es: 'Tiempo dev con IA agéntica',
@@ -167,9 +167,9 @@ export const LENSES: Record<Lens, LensContent> = {
       de: 'API-getriebene Cloud-Architektur, abgesicherte Agentic AI & Product Delivery',
     },
     summary: {
-      en: 'I’m an engineering leader and former Engineering Manager (EQS Group, Compliance/RegTech SaaS) with 14+ years in software engineering, API-driven cloud architecture, and product delivery. Right now I’m IT SubProduct Owner at BMW Group - Financial Services, where we moved a legacy monolith to cloud-native Java microservices on AWS (20% lower cost, 60% faster deploys, higher availability), lifted operational efficiency by 40% across regulated enterprise IT, and cut dev time by 50% with guarded agentic AI pipelines. Earlier I rebuilt an underperforming team into a high-velocity agile unit (+40% delivery speed) and was primary developer on Carnival HUB (5M+ installs).',
-      es: 'Soy líder de ingeniería y ex Engineering Manager (EQS Group, SaaS de Compliance/RegTech) con más de 14 años en ingeniería de software, arquitectura cloud orientada a APIs y entrega de producto. Hoy soy IT SubProduct Owner en BMW Group - Financial Services, donde migramos un monolito legado a microservicios Java cloud-native en AWS (-20% en costos, -60% en despliegues y mayor disponibilidad), subimos un 40% la eficiencia operativa en IT regulada y bajamos un 50% el tiempo de desarrollo con flujos de IA agéntica bien acotados. Antes reconstruí un equipo estancado hasta volverlo una unidad ágil de alto ritmo (+40% en velocidad) y fui el desarrollador principal de Carnival HUB (5M+ descargas).',
-      de: 'Ich bin Engineering Leader und ehemaliger Engineering Manager (EQS Group, Compliance/RegTech SaaS) mit über 14 Jahren Erfahrung in Software-Engineering, API-getriebener Cloud-Architektur und Product Delivery. Aktuell bin ich IT SubProduct Owner bei BMW Group - Financial Services: Dort haben wir einen Legacy-Monolithen in cloud-native Java-Microservices auf AWS überführt (-20% Kosten, -60% Deployment-Zeit, höhere Verfügbarkeit), die betriebliche Effizienz in regulierter Enterprise-IT um 40% gesteigert und mit abgesicherten Agentic-AI-Pipelines die Entwicklungszeit halbiert (-50%). Davor habe ich bei EQS ein strauchelndes Team neu aufgebaut (+40% Tempo) und als Hauptentwickler Carnival HUB (5M+ Installationen) mitgebaut.',
+      en: 'I’m an engineering leader and former Engineering Manager (EQS Group, Compliance/RegTech SaaS) with 14+ years in software engineering, API-driven cloud architecture, and product delivery. Right now I’m IT SubProduct Owner at BMW Group - Financial Services, where we moved a legacy monolith to cloud-native Java microservices on AWS (20% lower cost, 60% faster deploys, higher availability), lifted operational efficiency by 40% across regulated enterprise IT, and cut dev time by 30% with guarded agentic AI pipelines. Earlier I rebuilt an underperforming team into a high-velocity agile unit (+20% delivery speed) and was primary developer on Carnival HUB (5M+ installs).',
+      es: 'Soy líder de ingeniería y ex Engineering Manager (EQS Group, SaaS de Compliance/RegTech) con más de 14 años en ingeniería de software, arquitectura cloud orientada a APIs y entrega de producto. Hoy soy IT SubProduct Owner en BMW Group - Financial Services, donde migramos un monolito legado a microservicios Java cloud-native en AWS (-20% en costos, -60% en despliegues y mayor disponibilidad), subimos un 40% la eficiencia operativa en IT regulada y bajamos un 30% el tiempo de desarrollo con flujos de IA agéntica bien acotados. Antes reconstruí un equipo estancado hasta volverlo una unidad ágil de alto ritmo (+20% en velocidad) y fui el desarrollador principal de Carnival HUB (5M+ descargas).',
+      de: 'Ich bin Engineering Leader und ehemaliger Engineering Manager (EQS Group, Compliance/RegTech SaaS) mit über 14 Jahren Erfahrung in Software-Engineering, API-getriebener Cloud-Architektur und Product Delivery. Aktuell bin ich IT SubProduct Owner bei BMW Group - Financial Services: Dort haben wir einen Legacy-Monolithen in cloud-native Java-Microservices auf AWS überführt (-20% Kosten, -60% Deployment-Zeit, höhere Verfügbarkeit), die betriebliche Effizienz in regulierter Enterprise-IT um 40% gesteigert und mit abgesicherten Agentic-AI-Pipelines die Entwicklungszeit um 30% gesenkt (-30%). Davor habe ich bei EQS ein strauchelndes Team neu aufgebaut (+20% Tempo) und als Hauptentwickler Carnival HUB (5M+ Installationen) mitgebaut.',
     },
   },
   architect: {
@@ -187,9 +187,9 @@ export const LENSES: Record<Lens, LensContent> = {
       de: 'Cloud-native Java-Microservices, API-Verträge & abgesicherte KI-Pipelines',
     },
     summary: {
-      en: 'I pair hands-on technical credibility with clear system design—working closely with senior engineers and architects on service boundaries, API contracts, and compliant architectures. At BMW Group - Financial Services I led the phased migration of a legacy monolith to cloud-native Java microservices on AWS with Docker and Kubernetes (20% lower cost, 60% faster deployments, higher availability) and automated dev workflows with agentic AI pipelines (-50% dev time). Before BMW, I built shared Web Components design systems and micro-frontends on AWS at EQS Group, onboarding platforms at elearnio, and enterprise REST APIs plus Carnival HUB (5M+ installs) at TCS.',
-      es: 'Combino criterio práctico en código con diseño de sistemas claro, trabajando codo a codo con arquitectos e ingenieros senior en límites de servicio, contratos de API y arquitecturas conformes a regulación. En BMW Group - Financial Services lideré la migración por fases de un monolito legado a microservicios Java cloud-native en AWS con Docker y Kubernetes (-20% en costos, -60% en despliegues, mayor disponibilidad) y automaticé flujos de desarrollo con IA agéntica (-50% tiempo dev). Antes construí design systems en Web Components y micro-frontends en AWS en EQS Group, plataformas de onboarding en elearnio y APIs REST empresariales junto a Carnival HUB (5M+ descargas) en TCS.',
-      de: 'Ich verbinde praktische Code-Nähe mit klarem Systemdesign – gemeinsam mit Senior Engineers und Architekten bei Servicegrenzen, API-Verträgen und regelkonformen Architekturen. Bei BMW Group - Financial Services habe ich die schrittweise Migration eines Legacy-Monolithen zu cloud-nativen Java-Microservices auf AWS mit Docker und Kubernetes geleitet (-20% Kosten, -60% Deployment-Zeit, höhere Verfügbarkeit) und Entwicklungs-Workflows per Agentic AI automatisiert (-50% Entwicklungszeit). Davor baute ich bei EQS Web-Components-Design-Systems und Micro-Frontends auf AWS, Onboarding-Plattformen bei elearnio sowie Enterprise-REST-APIs und Carnival HUB (5M+ Installationen) bei TCS.',
+      en: 'I pair hands-on technical credibility with clear system design—working closely with senior engineers and architects on service boundaries, API contracts, and compliant architectures. At BMW Group - Financial Services I led the phased migration of a legacy monolith to cloud-native Java microservices on AWS with Docker and Kubernetes (20% lower cost, 60% faster deployments, higher availability) and automated dev workflows with agentic AI pipelines (-30% dev time). Before BMW, I built shared Web Components design systems and micro-frontends on AWS at EQS Group, onboarding platforms at elearnio, and enterprise REST APIs plus Carnival HUB (5M+ installs) at TCS.',
+      es: 'Combino criterio práctico en código con diseño de sistemas claro, trabajando codo a codo con arquitectos e ingenieros senior en límites de servicio, contratos de API y arquitecturas conformes a regulación. En BMW Group - Financial Services lideré la migración por fases de un monolito legado a microservicios Java cloud-native en AWS con Docker y Kubernetes (-20% en costos, -60% en despliegues, mayor disponibilidad) y automaticé flujos de desarrollo con IA agéntica (-30% tiempo dev). Antes construí design systems en Web Components y micro-frontends en AWS en EQS Group, plataformas de onboarding en elearnio y APIs REST empresariales junto a Carnival HUB (5M+ descargas) en TCS.',
+      de: 'Ich verbinde praktische Code-Nähe mit klarem Systemdesign – gemeinsam mit Senior Engineers und Architekten bei Servicegrenzen, API-Verträgen und regelkonformen Architekturen. Bei BMW Group - Financial Services habe ich die schrittweise Migration eines Legacy-Monolithen zu cloud-nativen Java-Microservices auf AWS mit Docker und Kubernetes geleitet (-20% Kosten, -60% Deployment-Zeit, höhere Verfügbarkeit) und Entwicklungs-Workflows per Agentic AI automatisiert (-30% Entwicklungszeit). Davor baute ich bei EQS Web-Components-Design-Systems und Micro-Frontends auf AWS, Onboarding-Plattformen bei elearnio sowie Enterprise-REST-APIs und Carnival HUB (5M+ Installationen) bei TCS.',
     },
   },
   leadership: {
@@ -207,9 +207,9 @@ export const LENSES: Record<Lens, LensContent> = {
       de: 'Team-Turnarounds, 1-on-1-Coaching & Zusammenarbeit mit Stakeholdern',
     },
     summary: {
-      en: 'I’ve led distributed internal and offshore engineering teams and partnered directly with Product, architects, and business stakeholders to ship reliably in regulated environments. At EQS Group (Compliance/RegTech SaaS), I was promoted to Engineering Manager in 6 months, rebuilt an underperforming team to +40% delivery speed through coaching, regular feedback, and hiring, and used usage data to retire dead features and boost adoption by 30%. Now at BMW Group - Financial Services, I standardize engineering practices (+40% operational efficiency in 12 months) and balance backlog trade-offs to protect platform reliability.',
-      es: 'He liderado equipos distribuidos internos y offshore y trabajado mano a mano con Producto, arquitectos y negocio para entregar con fiabilidad en entornos regulados. En EQS Group (Compliance/RegTech SaaS) ascendí a Engineering Manager en 6 meses, reconstruí un equipo de bajo rendimiento (+40% de velocidad) con mentoría, feedback continuo y contratación, y usé datos reales de uso para retirar funciones sin adopción (+30% de satisfacción). Hoy en BMW Group - Financial Services estandarizo prácticas de ingeniería (+40% de eficiencia operativa en 12 meses) y cuido los compromisos de backlog para proteger la fiabilidad de la plataforma.',
-      de: 'Ich habe verteilte interne und Offshore-Teams geführt und direkt mit Produkt, Architekten und Fachbereichen gearbeitet, um in regulierten Umfeldern verlässlich zu liefern. Bei der EQS Group (Compliance/RegTech SaaS) wurde ich nach 6 Monaten zum Engineering Manager befördert, habe ein schwächelndes Team durch Coaching, regelmäßiges Feedback und Hiring auf +40% Liefergeschwindigkeit gebracht und mit Nutzungsdaten ungenutzte Features abgelöst (+30% Akzeptanz). Heute standardisiere ich bei BMW Group - Financial Services Engineering-Praktiken (+40% Effizienz in 12 Monaten) und schütze über klare Backlog-Entscheidungen die Plattformzuverlässigkeit.',
+      en: 'I’ve led distributed internal and offshore engineering teams and partnered directly with Product, architects, and business stakeholders to ship reliably in regulated environments. At EQS Group (Compliance/RegTech SaaS), I was promoted to Engineering Manager in 6 months, rebuilt an underperforming team to +20% delivery speed through coaching, regular feedback, and hiring, and used usage data to retire dead features and boost adoption by 30%. Now at BMW Group - Financial Services, I standardize engineering practices (+40% operational efficiency in 12 months) and balance backlog trade-offs to protect platform reliability.',
+      es: 'He liderado equipos distribuidos internos y offshore y trabajado mano a mano con Producto, arquitectos y negocio para entregar con fiabilidad en entornos regulados. En EQS Group (Compliance/RegTech SaaS) ascendí a Engineering Manager en 6 meses, reconstruí un equipo de bajo rendimiento (+20% de velocidad) con mentoría, feedback continuo y contratación, y usé datos reales de uso para retirar funciones sin adopción (+30% de satisfacción). Hoy en BMW Group - Financial Services estandarizo prácticas de ingeniería (+40% de eficiencia operativa en 12 meses) y cuido los compromisos de backlog para proteger la fiabilidad de la plataforma.',
+      de: 'Ich habe verteilte interne und Offshore-Teams geführt und direkt mit Produkt, Architekten und Fachbereichen gearbeitet, um in regulierten Umfeldern verlässlich zu liefern. Bei der EQS Group (Compliance/RegTech SaaS) wurde ich nach 6 Monaten zum Engineering Manager befördert, habe ein schwächelndes Team durch Coaching, regelmäßiges Feedback und Hiring auf +20% Liefergeschwindigkeit gebracht und mit Nutzungsdaten ungenutzte Features abgelöst (+30% Akzeptanz). Heute standardisiere ich bei BMW Group - Financial Services Engineering-Praktiken (+40% Effizienz in 12 Monaten) und schütze über klare Backlog-Entscheidungen die Plattformzuverlässigkeit.',
     },
   },
 };
@@ -236,12 +236,12 @@ export const EXPERIENCE: ExperienceRole[] = [
     },
     filterTags: ['ai', 'cloud', 'leadership'],
     cardSummary: {
-      en: 'Led phased AWS Java microservices migration (-20% cost, -60% deploy time, higher availability), raised operational efficiency +40%, and cut dev time -50% with guarded agentic AI pipelines.',
-      es: 'Lideré la migración por fases a microservicios Java en AWS (-20% costos, -60% despliegue, mayor disponibilidad), subí un 40% la eficiencia operativa y reduje un 50% el tiempo de desarrollo con IA agéntica.',
-      de: 'Leitete die schrittweise AWS-Java-Microservices-Migration (-20% Kosten, -60% Deployment-Zeit, höhere Verfügbarkeit), steigerte die Effizienz um 40% und halbierte die Entwicklungszeit mit abgesicherten Agentic-AI-Pipelines.',
+      en: 'Led phased AWS Java microservices migration (-20% cost, -60% deploy time, higher availability), raised operational efficiency +40%, and cut dev time -30% with guarded agentic AI pipelines.',
+      es: 'Lideré la migración por fases a microservicios Java en AWS (-20% costos, -60% despliegue, mayor disponibilidad), subí un 40% la eficiencia operativa y reduje un 30% el tiempo de desarrollo con IA agéntica.',
+      de: 'Leitete die schrittweise AWS-Java-Microservices-Migration (-20% Kosten, -60% Deployment-Zeit, höhere Verfügbarkeit), steigerte die Effizienz um 40% und senkte die Entwicklungszeit mit abgesicherten Agentic-AI-Pipelines um 30%.',
     },
     highlights: [
-      { en: '-50% dev time', es: '-50% tiempo dev', de: '-50% Entwicklungszeit' },
+      { en: '-30% dev time', es: '-30% tiempo dev', de: '-30% Entwicklungszeit' },
       { en: '-20% infra cost', es: '-20% costo infra', de: '-20% Infrastrukturkosten' },
       { en: '-60% deploy time', es: '-60% tiempo deploy', de: '-60% Deployment-Zeit' },
       { en: '+40% efficiency', es: '+40% eficiencia', de: '+40% Effizienz' },
@@ -275,12 +275,12 @@ export const EXPERIENCE: ExperienceRole[] = [
       },
       {
         text: {
-          en: 'Automated software development workflows with agentic AI pipelines, cutting development time by 50% while setting clear output-validation guardrails, confidence thresholds, and human-in-the-loop verification boundaries.',
-          es: 'Automaticé flujos de desarrollo con pipelines de IA agéntica, recortando el tiempo de desarrollo un 50% mientras definía guardrails de validación de salida, umbrales de confianza y límites de verificación humana (HITL).',
-          de: 'Automatisierte Entwicklungs-Workflows über Agentic-AI-Pipelines (-50% Entwicklungszeit) und definierte klare Output-Validierungs-Guardrails, Konfidenzschwellen und Human-in-the-Loop-Prüfgrenzen.',
+          en: 'Automated software development workflows with agentic AI pipelines, cutting development time by 30% while setting clear output-validation guardrails, confidence thresholds, and human-in-the-loop verification boundaries.',
+          es: 'Automaticé flujos de desarrollo con pipelines de IA agéntica, recortando el tiempo de desarrollo un 30% mientras definía guardrails de validación de salida, umbrales de confianza y límites de verificación humana (HITL).',
+          de: 'Automatisierte Entwicklungs-Workflows über Agentic-AI-Pipelines (-30% Entwicklungszeit) und definierte klare Output-Validierungs-Guardrails, Konfidenzschwellen und Human-in-the-Loop-Prüfgrenzen.',
         },
         tags: ['architect', 'leadership'],
-        metric: { en: '-50% dev time', es: '-50% tiempo dev', de: '-50% Entwicklungszeit' },
+        metric: { en: '-30% dev time', es: '-30% tiempo dev', de: '-30% Entwicklungszeit' },
       },
       {
         text: {
@@ -366,24 +366,24 @@ export const EXPERIENCE: ExperienceRole[] = [
     shortLocation: { en: 'EQS Group · Munich', es: 'EQS Group · Múnich', de: 'EQS Group · München' },
     filterTags: ['leadership', 'cloud'],
     cardSummary: {
-      en: 'Promoted in 6 months. Rebuilt an underperforming Compliance/RegTech SaaS team (+40% delivery speed), pivoted CRM features via usage analytics (+30% adoption), and shipped a framework-agnostic design system.',
-      es: 'Ascendido en 6 meses. Reconstruí un equipo en SaaS de Compliance/RegTech (+40% velocidad), reorienté el CRM con datos de uso (+30% adopción) y entregué un design system agnóstico de framework.',
-      de: 'Nach 6 Monaten befördert. Baute ein strauchelndes Compliance/RegTech-SaaS-Team neu auf (+40% Tempo), richtete das CRM per Nutzungsdaten neu aus (+30% Akzeptanz) und lieferte ein framework-agnostisches Design System.',
+      en: 'Promoted in 6 months. Rebuilt an underperforming Compliance/RegTech SaaS team (+20% delivery speed), pivoted CRM features via usage analytics (+30% adoption), and shipped a framework-agnostic design system.',
+      es: 'Ascendido en 6 meses. Reconstruí un equipo en SaaS de Compliance/RegTech (+20% velocidad), reorienté el CRM con datos de uso (+30% adopción) y entregué un design system agnóstico de framework.',
+      de: 'Nach 6 Monaten befördert. Baute ein strauchelndes Compliance/RegTech-SaaS-Team neu auf (+20% Tempo), richtete das CRM per Nutzungsdaten neu aus (+30% Akzeptanz) und lieferte ein framework-agnostisches Design System.',
     },
     highlights: [
       { en: 'Promoted in 6 months', es: 'Ascenso en 6 meses', de: 'Beförderung in 6 Mon.' },
-      { en: '+40% delivery speed', es: '+40% velocidad entrega', de: '+40% Liefergeschwindigkeit' },
+      { en: '+20% delivery speed', es: '+20% velocidad entrega', de: '+20% Liefergeschwindigkeit' },
       { en: '+30% user adoption', es: '+30% adopción', de: '+30% Nutzerakzeptanz' },
     ],
     bullets: [
       {
         text: {
-          en: 'Rebuilt an underperforming engineering team in a fast-paced Compliance/RegTech SaaS environment into a high-velocity agile unit (+40% delivery speed) through mentorship, regular feedback, hiring, and better engineering habits.',
-          es: 'Reconstruí un equipo de bajo rendimiento en un entorno Compliance/RegTech SaaS exigente hasta volverlo una unidad ágil rápida (+40% velocidad de entrega) mediante mentoría, feedback continuo, contratación y mejores prácticas.',
-          de: 'Baute ein strauchelndes Engineering-Team im schnellen Compliance/RegTech-SaaS-Umfeld durch Mentoring, regelmäßiges Feedback, Hiring und bessere Praktiken zu einer schlagkräftigen agilen Einheit um (+40% Liefergeschwindigkeit).',
+          en: 'Rebuilt an underperforming engineering team in a fast-paced Compliance/RegTech SaaS environment into a high-velocity agile unit (+20% delivery speed) through mentorship, regular feedback, hiring, and better engineering habits.',
+          es: 'Reconstruí un equipo de bajo rendimiento en un entorno Compliance/RegTech SaaS exigente hasta volverlo una unidad ágil rápida (+20% velocidad de entrega) mediante mentoría, feedback continuo, contratación y mejores prácticas.',
+          de: 'Baute ein strauchelndes Engineering-Team im schnellen Compliance/RegTech-SaaS-Umfeld durch Mentoring, regelmäßiges Feedback, Hiring und bessere Praktiken zu einer schlagkräftigen agilen Einheit um (+20% Liefergeschwindigkeit).',
         },
         tags: ['leadership'],
-        metric: { en: '+40% delivery speed', es: '+40% velocidad', de: '+40% Geschwindigkeit' },
+        metric: { en: '+20% delivery speed', es: '+20% velocidad', de: '+20% Geschwindigkeit' },
       },
       {
         text: {
@@ -820,9 +820,9 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
     },
     coords: { x: 545, y: 145 },
     summary: {
-      en: 'Stepped into Engineering Management at EQS Group (+40% team speed), then joined BMW Group - Financial Services where I lead AWS cloud migrations (-20% cost, -60% deploy time) and guarded agentic AI workflows (-50% dev time).',
-      es: 'Pasé a Engineering Management en EQS Group (+40% de velocidad) y luego llegué a BMW Group - Financial Services, donde lidero migraciones cloud en AWS (-20% costos, -60% despliegue) y flujos de IA agéntica (-50% tiempo dev).',
-      de: 'Einstieg ins Engineering Management bei der EQS Group (+40% Teamtempo), danach Wechsel zu BMW Group - Financial Services für AWS-Cloud-Migrationen (-20% Kosten, -60% Deployment-Zeit) und abgesicherte Agentic AI (-50% Entwicklungszeit).',
+      en: 'Stepped into Engineering Management at EQS Group (+20% team speed), then joined BMW Group - Financial Services where I lead AWS cloud migrations (-20% cost, -60% deploy time) and guarded agentic AI workflows (-30% dev time).',
+      es: 'Pasé a Engineering Management en EQS Group (+20% de velocidad) y luego llegué a BMW Group - Financial Services, donde lidero migraciones cloud en AWS (-20% costos, -60% despliegue) y flujos de IA agéntica (-30% tiempo dev).',
+      de: 'Einstieg ins Engineering Management bei der EQS Group (+20% Teamtempo), danach Wechsel zu BMW Group - Financial Services für AWS-Cloud-Migrationen (-20% Kosten, -60% Deployment-Zeit) und abgesicherte Agentic AI (-30% Entwicklungszeit).',
     },
   },
   {
@@ -903,14 +903,14 @@ export const SCHEMATICS: Record<string, SchematicData> = {
           de: 'Automatisierte Entwicklungs-Workflows',
         },
         detail: {
-          en: 'Mapped repetitive delivery tasks to agentic AI pipeline stages with clear written specs—cutting development time by 50% without adding review noise.',
-          es: 'Llevamos tareas repetitivas de entrega a etapas automatizadas con especificaciones escritas claras, reduciendo el tiempo de desarrollo un 50% sin saturar las revisiones.',
-          de: 'Wiederkehrende Entwicklungsaufgaben in klare Pipeline-Schritte mit eindeutigen Spezifikationen überführt – und die Entwicklungszeit so um 50% verkürzt.',
+          en: 'Mapped repetitive delivery tasks to agentic AI pipeline stages with clear written specs—cutting development time by 30% without adding review noise.',
+          es: 'Llevamos tareas repetitivas de entrega a etapas automatizadas con especificaciones escritas claras, reduciendo el tiempo de desarrollo un 30% sin saturar las revisiones.',
+          de: 'Wiederkehrende Entwicklungsaufgaben in klare Pipeline-Schritte mit eindeutigen Spezifikationen überführt – und die Entwicklungszeit so um 30% verkürzt.',
         },
         practices: [
           { en: 'Written RFCs & specs', es: 'RFCs y specs escritas', de: 'Schriftliche RFCs & Specs' },
           { en: 'Repeatable SDLC workflows', es: 'Flujos SDLC repetibles', de: 'Wiederholbare SDLC-Workflows' },
-          { en: '-50% development time', es: '-50% tiempo de desarrollo', de: '-50% Entwicklungszeit' },
+          { en: '-30% development time', es: '-30% tiempo de desarrollo', de: '-30% Entwicklungszeit' },
         ],
       },
       {
@@ -1163,14 +1163,14 @@ export const SCHEMATICS: Record<string, SchematicData> = {
           de: 'Coaching, Hiring & Velocity',
         },
         detail: {
-          en: 'Rebuilt an underperforming team into a high-velocity agile unit (+40% delivery speed) through 1-on-1 coaching, regular feedback, hiring, and better practices—earning promotion in 6 months.',
-          es: 'Reconstruí un equipo de bajo rendimiento en una unidad ágil rápida (+40% velocidad) mediante mentoría 1-on-1, feedback continuo, contratación y mejores prácticas; ascendido en 6 meses.',
-          de: 'Ein strauchelndes Team durch 1-on-1-Coaching, regelmäßiges Feedback, Hiring und bessere Praktiken auf +40% Liefergeschwindigkeit gebracht – Beförderung nach 6 Monaten.',
+          en: 'Rebuilt an underperforming team into a high-velocity agile unit (+20% delivery speed) through 1-on-1 coaching, regular feedback, hiring, and better practices—earning promotion in 6 months.',
+          es: 'Reconstruí un equipo de bajo rendimiento en una unidad ágil rápida (+20% velocidad) mediante mentoría 1-on-1, feedback continuo, contratación y mejores prácticas; ascendido en 6 meses.',
+          de: 'Ein strauchelndes Team durch 1-on-1-Coaching, regelmäßiges Feedback, Hiring und bessere Praktiken auf +20% Liefergeschwindigkeit gebracht – Beförderung nach 6 Monaten.',
         },
         practices: [
           { en: 'Mentoring & hiring', es: 'Mentoría y contratación', de: 'Mentoring & Hiring' },
           { en: 'Promoted in 6 months', es: 'Ascenso en 6 meses', de: 'Beförderung in 6 Mon.' },
-          { en: '+40% delivery speed', es: '+40% velocidad de entrega', de: '+40% Liefergeschwindigkeit' },
+          { en: '+20% delivery speed', es: '+20% velocidad de entrega', de: '+20% Liefergeschwindigkeit' },
         ],
       },
     ],

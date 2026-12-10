@@ -7,14 +7,14 @@ company: "EQS Group"
 period: "04/2021 – 08/2023"
 location: "München"
 readTime: "6 Min. Lesezeit"
-title: "Warum wir CRM Notes abgeschaltet haben & +40% schneller wurden"
+title: "Warum wir CRM Notes abgeschaltet haben & +20% schneller wurden"
 excerpt: "Mit Nutzungsdaten und Deprecation-Memo ein kaum genutztes Notes-Modul abgedreht, Bulk Import gebaut (+30% Akzeptanz) und mit einem kleineren Team ein Design System geliefert."
 quickNoteLead: "Mein Takeaway als Lead:"
-quickNote: "Ein strauchelndes Compliance/RegTech-SaaS-Team mit Coaching, Feedback und Hiring auf +40% Tempo gebracht – nach 6 Monaten folgte die Beförderung zum Engineering Manager."
+quickNote: "Ein strauchelndes Compliance/RegTech-SaaS-Team mit Coaching, Feedback und Hiring auf +20% Tempo gebracht – nach 6 Monaten folgte die Beförderung zum Engineering Manager."
 image: "/images/story_team_craft.jpg"
 imageAlt: "Redaktionelle Illustration modularer Design-System-Bausteine und Velocity-Diagramme"
 figureCaption: "FIG 01 · DATENBASIERTER PRODUKT-PIVOT & WEB-COMPONENTS-PLATTFORM"
-figureMetric: "+40% VELOCITY"
+figureMetric: "+20% VELOCITY"
 tags: ["Design System", "Micro-Frontends", "Leadership"]
 schematicId: "eqs-turnaround"
 guardrailsHeading: "2. Vier Hebel hinter dem Turnaround"
@@ -30,7 +30,7 @@ guardrails:
     description: "Einen alten Angular-Monolithen in eigene Micro-Frontends mit AWS-CI/CD (Docker, Kubernetes), Feature Flags und klaren Rollbacks zerlegt."
   - badge: "HEBEL 04"
     title: "Coaching, Feedback & Hiring"
-    description: "Ein strauchelndes Team durch Mentoring, regelmäßiges Feedback, Hiring und bessere Entwicklungspraktiken auf +40% Liefergeschwindigkeit gebracht."
+    description: "Ein strauchelndes Team durch Mentoring, regelmäßiges Feedback, Hiring und bessere Entwicklungspraktiken auf +20% Liefergeschwindigkeit gebracht."
 specBlock:
   filename: "DEPRECATION-RFC.MD"
   badge: "PRODUKTENTSCHEIDUNG"
@@ -40,7 +40,7 @@ specBlock:
     result_adoption: "+30% user adoption & satisfaction"
     platform_shift: "Angular monolith -> Web Components + Micro-Frontends"
 outcomes:
-  - value: "+40%"
+  - value: "+20%"
     label: "Liefergeschwindigkeit"
     accent: "primary"
   - value: "+30%"
@@ -61,4 +61,4 @@ CRM Notes abzuschalten schuf endlich Luft für Bulk Import — das Modul wurde s
 
 ## 3. Gute Architektur braucht gute Teamgewohnheiten
 
-Technik allein macht niemanden schneller, wenn sich im Arbeitsalltag nichts bewegt. Erst die Mischung aus gemeinsamem Web-Components-Design-System, AWS-Pipelines mit Docker und Kubernetes sowie engem 1-on-1-Coaching brachte uns +40% mehr Tempo — und führte innerhalb von sechs Monaten zu meiner Beförderung zum Engineering Manager.
+Technik allein macht niemanden schneller, wenn sich im Arbeitsalltag nichts bewegt. Erst die Mischung aus gemeinsamem Web-Components-Design-System, AWS-Pipelines mit Docker und Kubernetes sowie engem 1-on-1-Coaching brachte uns +20% mehr Tempo — und führte innerhalb von sechs Monaten zu meiner Beförderung zum Engineering Manager.

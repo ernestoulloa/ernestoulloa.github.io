@@ -7,14 +7,14 @@ company: "EQS Group"
 period: "04/2021 – 08/2023"
 location: "Munich"
 readTime: "6 min read"
-title: "Why We Killed CRM Notes & Boosted Speed +40%"
+title: "Why We Killed CRM Notes & Boosted Speed +20%"
 excerpt: "How we used usage analytics to retire a rarely used Notes module, ship Bulk Import (+30% adoption), and direct a shared Web Components design system with a smaller team."
 quickNoteLead: "Leadership lesson:"
-quickNote: "Rebuilt an underperforming Compliance/RegTech SaaS team (+40% speed) through coaching, regular feedback, and hiring—promoted to Engineering Manager in 6 months."
+quickNote: "Rebuilt an underperforming Compliance/RegTech SaaS team (+20% speed) through coaching, regular feedback, and hiring—promoted to Engineering Manager in 6 months."
 image: "/images/story_team_craft.jpg"
 imageAlt: "Illustration of modular design system blocks and velocity charts"
 figureCaption: "FIG 01 · DATA-BACKED PRODUCT PIVOT & WEB COMPONENTS PLATFORM"
-figureMetric: "+40% DELIVERY SPEED"
+figureMetric: "+20% DELIVERY SPEED"
 tags: ["Design System", "Micro-Frontends", "Leadership"]
 schematicId: "eqs-turnaround"
 guardrailsHeading: "2. Four Moves Behind the Turnaround"
@@ -30,7 +30,7 @@ guardrails:
     description: "Moved off a legacy Angular monolith into independent micro-frontends with AWS CI/CD (Docker, Kubernetes), feature flags, and clear rollback strategies."
   - badge: "MOVE 04"
     title: "Coaching, Feedback & Hiring"
-    description: "Rebuilt an underperforming team (+40% delivery speed) through 1-on-1 coaching, regular feedback, hiring, and better software development practices."
+    description: "Rebuilt an underperforming team (+20% delivery speed) through 1-on-1 coaching, regular feedback, hiring, and better software development practices."
 specBlock:
   filename: "DEPRECATION-RFC.MD"
   badge: "PRODUCT DECISION"
@@ -40,7 +40,7 @@ specBlock:
     result_adoption: "+30% user adoption & satisfaction"
     platform_shift: "Angular monolith -> Web Components + Micro-Frontends"
 outcomes:
-  - value: "+40%"
+  - value: "+20%"
     label: "Team delivery speed"
     accent: "primary"
   - value: "+30%"
@@ -61,4 +61,4 @@ Retiring CRM Notes freed up the team to build Bulk Import—which quickly became
 
 ## 3. Better Architecture Means Nothing Without the Team
 
-Splitting up code only speeds things up if the team’s day-to-day habits change with it. Pairing a shared Web Components design system and AWS Docker/Kubernetes pipelines with hands-on 1-on-1 coaching lifted delivery speed by 40%—and led to my promotion to Engineering Manager within six months.
+Splitting up code only speeds things up if the team’s day-to-day habits change with it. Pairing a shared Web Components design system and AWS Docker/Kubernetes pipelines with hands-on 1-on-1 coaching lifted delivery speed by 20%—and led to my promotion to Engineering Manager within six months.

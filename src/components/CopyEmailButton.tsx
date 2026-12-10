@@ -40,13 +40,13 @@ export function CopyEmailButton({ variant = 'outline', className = '' }: CopyEma
 
   const variantClasses: Record<NonNullable<CopyEmailButtonProps['variant']>, string> = {
     outline:
-      'border border-outline-variant dark:border-outline/60 bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface hover:border-tertiary dark:hover:border-inverse-primary',
+      'border border-[var(--line)] bg-transparent text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
     primary:
-      'bg-primary text-on-primary hover:bg-primary-container',
+      'bg-[var(--accent)] text-white hover:bg-[var(--color-primary-container)] border border-transparent',
     'subtle-dark':
-      'border border-outline/60 bg-inverse-surface text-inverse-on-surface hover:border-inverse-primary',
+      'border border-[#354039] bg-transparent text-[#f4f1e9] hover:border-[var(--accent)] hover:text-[var(--accent)]',
     'cobalt-ghost':
-      'border border-on-tertiary/35 bg-transparent text-on-tertiary hover:bg-on-tertiary/10',
+      'border border-current/40 bg-transparent text-current hover:bg-current/10',
   };
 
   return (
@@ -54,11 +54,8 @@ export function CopyEmailButton({ variant = 'outline', className = '' }: CopyEma
       <button
         type="button"
         onClick={handleCopy}
-        className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change whitespace-nowrap cursor-pointer ${variantClasses[variant]}`}
+        className={`inline-flex items-center justify-center gap-1.5 h-9 px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors whitespace-nowrap cursor-pointer ${variantClasses[variant]}`}
       >
-        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-          {copied ? 'check' : 'content_copy'}
-        </span>
         <span>{copied ? t.actions.emailCopied.split(':')[0] : t.actions.copyEmail}</span>
       </button>
       <span className="sr-only" role="status" aria-live="polite">

@@ -1,171 +1,96 @@
-import { CAPABILITIES, TOOLBOX_PILLARS } from '../../data/cvData';
+import { ABOUT_NARRATIVE, CAPABILITIES, TOOLBOX_PILLARS } from '../../data/cvData';
 import { useLanguage } from '../../context/LanguageContext';
 import { useLens } from '../../context/LensContext';
-
-const PILLAR_ACCENTS = [
-  {
-    borderTop: 'border-t-[var(--accent-signal)]',
-    text: 'text-[var(--accent-signal)]',
-    softBg: 'var(--accent-signal-soft)',
-  },
-  {
-    borderTop: 'border-t-[var(--accent-teal)]',
-    text: 'text-[var(--accent-teal)]',
-    softBg: 'var(--accent-teal-soft)',
-  },
-  {
-    borderTop: 'border-t-[var(--accent-ink)]',
-    text: 'text-[var(--accent-ink)]',
-    softBg: 'var(--accent-ink-soft)',
-  },
-];
-
-const COMPETENCY_STYLES: Record<
-  string,
-  { icon: string; bar: string; text: string; softBg: string }
-> = {
-  'engineering-management': {
-    icon: 'groups',
-    bar: 'bg-[var(--accent-signal)]',
-    text: 'text-[var(--accent-signal)]',
-    softBg: 'var(--accent-signal-soft)',
-  },
-  'cloud-apis': {
-    icon: 'cloud_sync',
-    bar: 'bg-[var(--accent-ink)]',
-    text: 'text-[var(--accent-ink)]',
-    softBg: 'var(--accent-ink-soft)',
-  },
-  'operational-excellence': {
-    icon: 'auto_awesome',
-    bar: 'bg-[var(--accent-teal)]',
-    text: 'text-[var(--accent-teal)]',
-    softBg: 'var(--accent-teal-soft)',
-  },
-  'regulated-product': {
-    icon: 'verified_user',
-    bar: 'bg-[var(--accent-ochre)]',
-    text: 'text-[var(--accent-ochre)]',
-    softBg: 'var(--accent-ochre-soft)',
-  },
-  'technical-design': {
-    icon: 'code_blocks',
-    bar: 'bg-[var(--accent-ink)]',
-    text: 'text-[var(--accent-ink)]',
-    softBg: 'var(--accent-ink-soft)',
-  },
-};
 
 export function ToolboxSection() {
   const { locale, t } = useLanguage();
   const { lens } = useLens();
 
   return (
-    <section id="toolbox" aria-label={t.nav.toolbox} className="flex flex-col gap-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--rule-hairline)] pb-4">
-        <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[var(--ink-primary)]">
-          {t.landing.capabilitiesHeading}
-        </h2>
-        <p className="font-body text-body-md text-[var(--ink-muted)] max-w-[48ch]">
-          {t.landing.capabilitiesSubheading}
-        </p>
+    <section
+      id="toolbox"
+      aria-label={t.nav.toolbox}
+      className="fm-section-pad py-20 md:py-28 border-t border-[var(--line)] bg-[var(--card)] grid grid-cols-1 lg:grid-cols-[0.35fr_1fr] gap-10 lg:gap-16"
+    >
+      <div>
+        <p className="fm-tag">04 / {t.nav.toolbox}</p>
       </div>
 
-      {/* Three Foundation Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {TOOLBOX_PILLARS.map((pillar, idx) => {
-          const accent = PILLAR_ACCENTS[idx % PILLAR_ACCENTS.length];
-          return (
-            <div
-              key={pillar.id}
-              className={`rounded-md border border-[var(--rule-hairline)] border-t-4 ${accent.borderTop} bg-[var(--surface-elevated)] p-5 flex flex-col gap-2.5`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`font-mono text-mono-sm px-2 py-0.5 rounded-sm ${accent.text}`}
-                  style={{ backgroundColor: accent.softBg }}
-                >
-                  {pillar.eyebrow[locale]}
-                </span>
-                <span className={`font-mono text-mono-sm tabular-nums ${accent.text}`}>
-                  0{idx + 1}
-                </span>
-              </div>
-              <h3 className="font-title text-title-lg text-[var(--ink-primary)]">
+      <div>
+        <h2 className="mb-4 text-[clamp(34px,4vw,60px)] leading-[1.08] tracking-[-0.055em] font-medium text-[var(--ink)]">
+          {t.landing.capabilitiesHeading}
+        </h2>
+        <p className="max-w-[580px] mb-14 text-[var(--muted)] text-[16px] leading-[1.65]">
+          {t.landing.capabilitiesSubheading}
+        </p>
+
+        {/* Capability Rows with Rounded Mono Pills (reacts to Role Lens) */}
+        <div className="border-t border-[var(--line)]">
+          {CAPABILITIES.map((group, idx) => {
+            const isLensHighlighted =
+              lens === 'all' || group.lens === 'both' || group.lens === lens;
+            return (
+              <article
+                key={group.id}
+                className={`grid grid-cols-1 md:grid-cols-[0.65fr_1fr] gap-6 md:gap-8 py-8 border-b border-[var(--line)] transition-opacity duration-200 ${
+                  isLensHighlighted ? 'opacity-100' : 'opacity-45'
+                }`}
+              >
+                <div className="flex items-baseline gap-6">
+                  <span className="text-[var(--accent)] font-mono text-[10px] font-medium shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-[18px] font-semibold text-[var(--ink)] mb-1.5">
+                      {group.title[locale]}
+                    </h3>
+                    <p className="m-0 text-[13px] leading-[1.6] text-[var(--muted)]">
+                      {group.summary[locale]}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap content-start gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className={`px-3.5 py-2 rounded-full border font-mono text-[10px] ${
+                        skill.tier === 'Core'
+                          ? 'border-[var(--line)] text-[var(--ink)] bg-[var(--paper)]'
+                          : 'border-[var(--line)] text-[var(--muted)]'
+                      }`}
+                    >
+                      {skill.name}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Foundation Pillars Summary */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-10 border-b border-[var(--line)]">
+          {TOOLBOX_PILLARS.map((pillar) => (
+            <div key={pillar.id} className="flex flex-col gap-2">
+              <span className="fm-tag">{pillar.eyebrow[locale]}</span>
+              <h3 className="text-[15px] font-semibold text-[var(--ink)]">
                 {pillar.title[locale]}
               </h3>
-              <p className="font-body text-body-md text-[var(--ink-muted)] text-pretty">
+              <p className="m-0 text-[13px] leading-[1.65] text-[var(--muted)]">
                 {pillar.body[locale]}
               </p>
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      {/* Core Competencies Matrix (reacts to active Role Lens) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-        {CAPABILITIES.map((group, idx) => {
-          const isLensHighlighted =
-            lens === 'all' || group.lens === 'both' || group.lens === lens;
-          const spanClass = idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
-          const style = COMPETENCY_STYLES[group.id] || {
-            icon: 'layers',
-            bar: 'bg-[var(--accent-ink)]',
-            text: 'text-[var(--accent-ink)]',
-            softBg: 'var(--accent-ink-soft)',
-          };
-
-          return (
-            <div
-              key={group.id}
-              className={`${spanClass} rounded-md border overflow-hidden flex flex-col justify-between transition-opacity duration-state-change ${
-                isLensHighlighted
-                  ? 'border-[var(--rule-hairline)] bg-[var(--surface-elevated)] opacity-100'
-                  : 'border-[var(--rule-hairline)] bg-[var(--surface-subtle)] opacity-55'
-              }`}
-            >
-              <div>
-                <div className={`h-1 w-full ${style.bar}`} aria-hidden="true" />
-                <div className="p-5 flex flex-col gap-3">
-                  <div className="flex items-start gap-3">
-                    <span
-                      className={`w-9 h-9 rounded-md shrink-0 inline-flex items-center justify-center ${style.text}`}
-                      style={{ backgroundColor: style.softBg }}
-                      aria-hidden="true"
-                    >
-                      <span className="material-symbols-outlined text-[20px]">
-                        {style.icon}
-                      </span>
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-title text-title-md text-[var(--ink-primary)]">
-                        {group.title[locale]}
-                      </h3>
-                      <p className="font-body text-body-md text-[var(--ink-muted)]">
-                        {group.summary[locale]}
-                      </p>
-                    </div>
-                  </div>
-
-                  <ul className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--rule-hairline)]">
-                    {group.skills.map((skill) => (
-                      <li
-                        key={skill.name}
-                        className={`font-label text-label-sm px-2.5 py-0.5 rounded-sm border ${
-                          skill.tier === 'Core'
-                            ? 'border-[var(--rule-hairline)] bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
-                            : 'border-[var(--rule-hairline)] bg-transparent text-[var(--ink-muted)]'
-                        }`}
-                      >
-                        {skill.name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        {/* Editorial Serif Blockquote */}
+        <blockquote
+          className="max-w-[760px] mt-16 mb-0 text-[var(--accent)] text-[clamp(24px,2.4vw,36px)] leading-[1.45] font-normal"
+          style={{ fontFamily: 'var(--font-serif)' }}
+        >
+          {ABOUT_NARRATIVE.quote[locale]}
+        </blockquote>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CareerLogSection } from '../components/home/CareerLogSection';
-import { ContactBand } from '../components/home/ContactBand';
 import { HeroSection } from '../components/home/HeroSection';
 import { PerspectiveSection } from '../components/home/PerspectiveSection';
 import { StoriesSection } from '../components/home/StoriesSection';
@@ -20,19 +19,12 @@ export function HomePage() {
   }, [hash]);
 
   return (
-    <>
+    <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       <HeroSection />
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="flex-1 max-w-[1180px] w-full mx-auto px-4 md:px-8 py-14 md:py-20 flex flex-col gap-20 md:gap-24 focus:outline-none"
-      >
-        <PerspectiveSection />
-        <StoriesSection />
-        <CareerLogSection />
-        <ToolboxSection />
-        <ContactBand />
-      </main>
-    </>
+      <PerspectiveSection />
+      <StoriesSection />
+      <CareerLogSection />
+      <ToolboxSection />
+    </main>
   );
 }
